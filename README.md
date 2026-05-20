@@ -270,17 +270,25 @@ O projeto segue uma arquitetura inspirada em frameworks modernos:
 ## Exemplo Completo
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 namespace App\Commands;
 
+use App\Commands\BaseCommand;
+use Core\Attributes\Command as CommandAttribute;
 use Discord\Parts\Channel\Message;
 use Discord\Discord;
-use App\Database\DB;
+use Core\Database\DB;
 
-class StatsCommand extends Command
+#[CommandAttribute(
+    name: 'stats',
+    description: 'Mostra estatísticas do servidor',
+    aliases: ['estatisticas']
+)]
+final class StatsCommand extends BaseCommand
 {
-    protected string $name = 'stats';
-    protected string $description = 'Mostra estatísticas do servidor';
-    
     public function handle(Message $message, array $args, Discord $discord): void
     {
         $memberCount = $message->guild->member_count;
