@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{namespace}};
+
+use App\Commands\BaseCommand;
+use Core\Attributes\Command as CommandAttribute;
+use Discord\Parts\Channel\Message;
+use Discord\Discord;
+
+#[CommandAttribute(
+    name: 'command-name',
+    description: 'Command description',
+    aliases: []
+)]
+final class {{class}} extends BaseCommand
+{
+    public function handle(Message $message, array $args, Discord $discord): void
+    {
+        $message->channel->sendMessage($this->success('Command executed!'));
+    }
+}

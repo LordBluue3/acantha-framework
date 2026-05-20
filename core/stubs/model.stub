@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{namespace}};
+
+use Core\Models\Model;
+use Core\Attributes\Table;
+use Core\Attributes\Column;
+
+#[Table('table_name')]
+final class {{class}} extends Model
+{
+    #[Column(primaryKey: true, autoIncrement: true)]
+    public int $id;
+
+    #[Column]
+    public string $name;
+
+    #[Column(name: 'created_at')]
+    public ?string $createdAt = null;
+
+    #[Column(name: 'updated_at')]
+    public ?string $updatedAt = null;
+}

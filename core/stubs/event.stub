@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{namespace}};
+
+use App\Events\BaseEvent;
+use Core\Attributes\Event as EventAttribute;
+use Discord\Discord;
+
+#[EventAttribute(event: 'event-name')]
+final class {{class}} extends BaseEvent
+{
+    public function handle(mixed $data, Discord $discord): void
+    {
+        $this->logInfo('Event triggered!');
+    }
+}

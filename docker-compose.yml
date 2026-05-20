@@ -1,0 +1,27 @@
+services:
+  bot:
+    build: .
+    container_name: discord_bot
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+    volumes:
+      - ./:/app
+    command: php bot.php
+
+  db:
+    image: mysql:8.4
+    container_name: discord_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+volumes:
+  mysql_data:

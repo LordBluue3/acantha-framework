@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{namespace}};
+
+use Core\Services\Service;
+
+final class {{class}} extends Service
+{
+    public function execute(): mixed
+    {
+        return null;
+    }
+}
