@@ -223,12 +223,12 @@ DB_USERNAME=root
 DB_PASSWORD=senha
 ```
 
-## 🎯 Comandos Disponíveis
+## Comandos Disponíveis
 
-- `!ping` ou `!p` - Responde com "🏓 Pong!"
+- `!ping` ou `!p` - Responde com "Pong!"
 - `!hello`, `!ola` ou `!hi` - Saúda o usuário
 
-## 🔧 Helpers Disponíveis
+## Helpers Disponíveis
 
 ### `env(string $key, $default = null)`
 Obtém variáveis de ambiente do arquivo `.env`
@@ -245,7 +245,7 @@ config('database.connections.mysql.host');
 ### `base_path(string $path = '')`
 Retorna o caminho absoluto do diretório raiz
 
-## 📚 Obter Token do Discord
+## Obter Token do Discord
 
 1. Acesse https://discord.com/developers/applications
 2. Crie uma nova aplicação
@@ -256,7 +256,7 @@ Retorna o caminho absoluto do diretório raiz
    - Scopes: `bot`
    - Permissions: Configure conforme necessário
 
-## 🏗️ Arquitetura
+## Arquitetura
 
 O projeto segue uma arquitetura inspirada em frameworks modernos:
 
@@ -267,7 +267,7 @@ O projeto segue uma arquitetura inspirada em frameworks modernos:
 - **Console**: CLI para geração de código (Artisan)
 - **Config**: Arquivos de configuração centralizados
 
-## 📖 Exemplo Completo
+## Exemplo Completo
 
 ```php
 namespace App\Commands;
@@ -291,9 +291,9 @@ class StatsCommand extends Command
             ->first();
         
         $message->channel->sendMessage(
-            "📊 **Estatísticas do Servidor**\n" .
-            "👥 Membros: {$memberCount}\n" .
-            "💬 Canais: {$channelCount}"
+            "**Estatísticas do Servidor**\n" .
+            "Membros: {$memberCount}\n" .
+            "Canais: {$channelCount}"
         );
     }
 }
